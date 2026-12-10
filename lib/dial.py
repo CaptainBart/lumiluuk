@@ -6,7 +6,8 @@ import rp2
 from machine import Pin
 
 PIO_FREQUENCY_HZ = 1_000_000
-TRANSITIONS_PER_CLICK = 4
+# Measured on the real Board: these encoders give 2 quadrature transitions per detent click.
+TRANSITIONS_PER_CLICK = 2
 COUNTER_SPAN = 1 << 32
 COUNTER_HALF_SPAN = COUNTER_SPAN // 2
 
