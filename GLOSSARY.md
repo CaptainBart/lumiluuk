@@ -9,7 +9,7 @@ The whole physical device: the **Grid**, the two **Dials**, and the Pico that ru
 _Avoid_: Device, gadget
 
 **Grid**:
-The 6-column by 8-row surface of **Cells** that acts as game board or display panel, addressed by (x, y) with (0, 0) at top-left.
+The 6-column by 8-row surface of **Cells** that acts as game board or display panel, addressed by (x, y) with (0, 0) at bottom-left, so y counts up from the bottom row where MasterMind starts.
 _Avoid_: Matrix, panel, screen
 
 **Cell**:
@@ -33,8 +33,12 @@ An **App** with rules and a win or lose outcome, such as MasterMind.
 _Avoid_: Level
 
 **Animation**:
-An **App** that only displays moving light, such as rainbow or fire, with no win or lose outcome.
+A pattern of moving light on the **Grid**, such as rainbow or fire, shown by an **App**. It has no win or lose outcome.
 _Avoid_: Effect, screensaver
+
+**Light show**:
+An **App** that lets the user pick an **Animation** with the **Dials** and tweak it.
+_Avoid_: Animation app, screensaver
 
 **Power budget**:
 The maximum current in mA the **Board** may draw, set per power source (USB 2.0, USB 3.0, powerbank), which caps **Strip** brightness.
