@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-pi-pico", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led-matrix", "id": "matrix", "top": 0, "left": 200, "rotate": 270, "attrs": { "rows": "6", "cols": "8", "layout": "serpentine" } },
+    { "type": "wokwi-ky-040", "id": "left_encoder", "top": 135, "left": -150, "attrs": {} },
+    { "type": "wokwi-ky-040", "id": "right_encoder", "top": 135, "left": -300, "attrs": {} }
+  ],
+  "connections": [
+    [ "pico:GP15", "matrix:DIN", "green", [] ],
+    [ "pico:VBUS", "matrix:VDD", "red", [] ],
+    [ "pico:GND.1", "matrix:VSS", "black", [] ],
+    [ "pico:GP2", "left_encoder:CLK", "blue", [] ],
+    [ "pico:GP3", "left_encoder:DT", "yellow", [] ],
+    [ "pico:GP4", "left_encoder:SW", "green", [] ],
+    [ "pico:3V3", "left_encoder:VCC", "red", [] ],
+    [ "pico:GND.1", "left_encoder:GND", "black", [] ],
+    [ "pico:GP6", "right_encoder:CLK", "blue", [] ],
+    [ "pico:GP7", "right_encoder:DT", "yellow", [] ],
+    [ "pico:GP8", "right_encoder:SW", "green", [] ],
+    [ "pico:3V3", "right_encoder:VCC", "red", [] ],
+    [ "pico:GND.1", "right_encoder:GND", "black", [] ]
+  ],
+  "dependencies": {}
+}

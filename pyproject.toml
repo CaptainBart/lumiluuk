@@ -1,0 +1,34 @@
+[project]
+name = "lumiluuk"
+version = "0.1.0"
+description = "MicroPython project for Raspberry Pi Pico"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "micropython-rp2-stubs>=1.29.0.post1",
+    "mpremote>=1.29.0",
+    "poethepoet>=0.49.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pyright]
+include = ["lib", "apps"]
+extraPaths = ["lib"]
+venvPath = "."
+venv = ".venv"
+typeCheckingMode = "basic"
+
+[tool.poe.tasks]
+deploy = "python scripts/deploy.py"
+sim = "python scripts/deploy.py --sim"
+lint = "ruff check"
