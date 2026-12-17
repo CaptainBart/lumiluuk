@@ -1,6 +1,6 @@
 from time import sleep_ms, ticks_diff, ticks_ms
 
-from animations import Rainbow, Twinkle
+from animations import RainbowWord, Twinkle
 from dial import Dial
 from games import FourInARow, MasterMind, PillPop, Pong, RickRacer, Snake
 from passcode import PasscodeGate
@@ -14,7 +14,7 @@ EXIT_HOLD_MS = 1500
 EXIT_FLASH_MS = 250
 EXIT_FLASH_COLOR = (255, 255, 255)
 REPLAY_GRACE_MS = 500
-UNLOCK_CELEBRATION_MS = 3000
+UNLOCK_WORD = "LUMILUUK"
 
 STATE_STARTUP = "startup"
 STATE_PASSCODE = "passcode"
@@ -46,14 +46,13 @@ class Arcade:
         self._right_dial = right_dial
         self._startup_animation = Twinkle()
         self._passcode = PasscodeGate()
-        self._celebration = Rainbow()
+        self._celebration = RainbowWord(UNLOCK_WORD)
         self._games = (Snake(), FourInARow(), Pong(), PillPop(), RickRacer(), MasterMind())
         self._selected = 0
         self._state = STATE_STARTUP
         self._menu_tick = 0
         self._exit_hold_ms = 0
         self._game_over_ms = 0
-        self._celebration_ms = 0
         self._wait_for_release = False
         self._announce_startup()
 
@@ -125,8 +124,7 @@ class Arcade:
         self._drain_dials()
         self._celebration.draw(self._strip)
         self._strip.show()
-        self._celebration_ms += self._celebration.frame_ms
-        if self._celebration_ms >= UNLOCK_CELEBRATION_MS:
+        if self._celebration.is_finished:
             self._enter_menu()
 
     def _step_menu(self):
@@ -212,8 +210,7 @@ class Arcade:
 
     def _start_unlock_celebration(self):
         self._state = STATE_UNLOCK_CELEBRATION
-        self._celebration = Rainbow()
-        self._celebration_ms = 0
+        self._celebration = RainbowWord(UNLOCK_WORD)
 
     def _enter_menu(self):
         self._state = STATE_MENU

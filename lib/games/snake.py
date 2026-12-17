@@ -3,7 +3,7 @@ from random import randint
 from colors import GREEN, OFF, RED, scale
 from grid import CELL_COUNT, COLS, ROWS
 
-from games.digits import ScoreDisplay
+from games.score_display import ScoreDisplay
 
 FRAME_MS = 40
 INITIAL_STEP_MS = 420

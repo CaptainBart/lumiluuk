@@ -19,6 +19,11 @@ class Rainbow:
     def draw(self, strip):
         for x in range(COLS):
             for y in range(ROWS):
-                hue = (x + y) * self.spread - self._offset
-                strip.set(x, y, wheel(hue))
+                strip.set(x, y, self.color_at(x, y))
+        self.advance()
+
+    def color_at(self, x, y):
+        return wheel((x + y) * self.spread - self._offset)
+
+    def advance(self):
         self._offset = (self._offset + self.speed) % HUE_STEPS

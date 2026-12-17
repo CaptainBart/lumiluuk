@@ -3,7 +3,7 @@ from random import randint
 from colors import OFF, ORANGE, RED, YELLOW
 from grid import COLS, ROWS
 
-from games.digits import ScoreDisplay
+from games.score_display import ScoreDisplay
 
 FRAME_MS = 40
 CAR_ROW = 0
