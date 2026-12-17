@@ -26,11 +26,15 @@ _Avoid_: Knob, encoder (in prose)
 
 **App**:
 A standalone program under `apps/` that is deployed to the **Board** and owns what the **Grid** shows and what the **Dials** do.
-_Avoid_: Program, mode, game (a game is one kind of **App**)
+_Avoid_: Program, mode, game
 
 **Game**:
-An **App** with rules and a win or lose outcome, such as MasterMind.
+A playable activity with rules and a win or lose outcome, such as Snake or Pong, run by an **App**.
 _Avoid_: Level
+
+**Arcade**:
+An **App** that lets the user pick a **Game** from a menu with the **Dials** and play it.
+_Avoid_: Launcher, game pack
 
 **Animation**:
 A pattern of moving light on the **Grid**, such as rainbow or fire, shown by an **App**. It has no win or lose outcome.

@@ -24,8 +24,8 @@ No automated tests: each feature is verified by hand on a real board or in the s
 
 ## Layout
 
-- `apps/<name>/main.py`: a standalone app (`blinker`, `lightshow`).
-- `lib/`: code shared by apps: `grid.py` maps (x, y) to strip index, `strip.py` lights the strip within the power budget, `dial.py` reads a dial, `colors.py` has the game colors, `animations/` has the reusable Animations, `leds.py` drives the onboard LED.
+- `apps/<name>/main.py`: a standalone app (`blinker`, `lightshow`, `arcade`).
+- `lib/`: code shared by apps: `grid.py` maps (x, y) to strip index, `strip.py` lights the strip within the power budget, `dial.py` reads a dial, `colors.py` has the game colors, `animations/` has the reusable Animations, `games/` has the playable Games, `leds.py` drives the onboard LED.
 - `scripts/deploy.py`: deploy or simulate an app.
 - `firmware/`: MicroPython UF2 for the Pico, also used by the simulator.
 

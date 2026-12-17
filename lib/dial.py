@@ -83,9 +83,13 @@ class Dial:
         self._leftover_transitions -= whole_clicks * TRANSITIONS_PER_CLICK
         return whole_clicks
 
+    def is_pressed(self):
+        """True while the button is held down."""
+        return self._button.value() == 0
+
     def was_pressed(self):
         """True once per press, when the button goes down since the last call."""
-        button_is_down = self._button.value() == 0
+        button_is_down = self.is_pressed()
         just_pressed = button_is_down and not self._button_was_down
         self._button_was_down = button_is_down
         return just_pressed
