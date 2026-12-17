@@ -2,7 +2,7 @@ from time import sleep_ms, ticks_diff, ticks_ms
 
 from animations import Rainbow, Twinkle
 from dial import Dial
-from games import FourInARow, PillPop, Pong, RickRacer, Snake
+from games import FourInARow, MasterMind, PillPop, Pong, RickRacer, Snake
 from passcode import PasscodeGate
 from strip import Strip
 
@@ -47,7 +47,7 @@ class Arcade:
         self._startup_animation = Twinkle()
         self._passcode = PasscodeGate()
         self._celebration = Rainbow()
-        self._games = (Snake(), FourInARow(), Pong(), PillPop(), RickRacer())
+        self._games = (Snake(), FourInARow(), Pong(), PillPop(), RickRacer(), MasterMind())
         self._selected = 0
         self._state = STATE_STARTUP
         self._menu_tick = 0
