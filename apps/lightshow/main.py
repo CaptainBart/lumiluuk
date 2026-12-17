@@ -1,7 +1,8 @@
 from time import sleep_ms, ticks_diff, ticks_ms
 
-from animations import Breath, Fire, Rain, Rainbow, Twinkle
+from animations import Breath, Bursts, Fire, Rain, Rainbow, Twinkle
 from animations.breath import COLOR_MODE_COUNT as BREATH_COLOR_MODES
+from animations.bursts import COLOR_MODE_COUNT as BURSTS_COLOR_MODES
 from animations.fire import PALETTE_COUNT as FIRE_PALETTES
 from animations.rain import COLOR_MODE_COUNT as RAIN_COLOR_MODES
 from animations.twinkle import PALETTE_COUNT as TWINKLE_PALETTES
@@ -170,6 +171,12 @@ def build_choices():
             Twinkle(),
             Tweak("number of stars", "density", low=1, high=10),
             Tweak("palette", "palette", low=0, high=TWINKLE_PALETTES - 1, wraps=True),
+        ),
+        Choice(
+            "Bursts",
+            Bursts(),
+            Tweak("burst rate", "rate", low=1, high=10),
+            Tweak("color palette", "color_mode", low=0, high=BURSTS_COLOR_MODES - 1, wraps=True),
         ),
     )
 
